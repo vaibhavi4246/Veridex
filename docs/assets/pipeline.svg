@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 812" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" role="img" aria-label="Veridex pipeline: 100,000 candidates funnel down to a ranked top 100 through retrieval, scoring, defense, and diversity stages.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- title -->
+  <text x="300" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#6366f1">Veridex</text>
+  <text x="300" y="64" text-anchor="middle" font-size="13" fill="#94a3b8">Trap-aware candidate discovery · 100K → top-100 on CPU in 34s</text>
+
+  <!-- A : pool -->
+  <rect x="70" y="100" width="460" height="84" rx="14" fill="#6b7280" opacity="0.14"/>
+  <rect x="70" y="100" width="460" height="84" rx="14" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="300" y="138" text-anchor="middle" font-size="28" font-weight="800" fill="#6b7280">100,000</text>
+  <text x="300" y="162" text-anchor="middle" font-size="12.5" fill="#94a3b8">candidate pool · 75% India · 3,492 honeypots seeded</text>
+
+  <!-- gate A→B -->
+  <line x1="300" y1="190" x2="300" y2="214" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="300" y="234" text-anchor="middle" font-size="12" font-weight="700" fill="#6366f1">RETRIEVE</text>
+  <text x="300" y="250" text-anchor="middle" font-size="10.5" fill="#94a3b8">BM25 + FAISS hybrid · k=3000</text>
+
+  <!-- B : shortlist -->
+  <rect x="110" y="262" width="380" height="84" rx="14" fill="#6366f1" opacity="0.14"/>
+  <rect x="110" y="262" width="380" height="84" rx="14" fill="none" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="300" y="300" text-anchor="middle" font-size="26" font-weight="800" fill="#6366f1">3,000</text>
+  <text x="300" y="324" text-anchor="middle" font-size="12.5" fill="#94a3b8">shortlist</text>
+
+  <!-- gate B→C -->
+  <line x1="300" y1="352" x2="300" y2="376" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="300" y="396" text-anchor="middle" font-size="12" font-weight="700" fill="#3b82f6">SCORE + DEFEND</text>
+  <text x="300" y="412" text-anchor="middle" font-size="10.5" fill="#94a3b8">56 features · honeypot L0–L3 · disqualifiers · 0.6·U + 0.4·JD</text>
+
+  <!-- C : reranked -->
+  <rect x="150" y="424" width="300" height="84" rx="14" fill="#3b82f6" opacity="0.14"/>
+  <rect x="150" y="424" width="300" height="84" rx="14" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="300" y="462" text-anchor="middle" font-size="24" font-weight="800" fill="#3b82f6">300</text>
+  <text x="300" y="486" text-anchor="middle" font-size="12.5" fill="#94a3b8">re-scored</text>
+
+  <!-- gate C→D -->
+  <line x1="300" y1="514" x2="300" y2="538" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="300" y="558" text-anchor="middle" font-size="12" font-weight="700" fill="#10b981">DIVERSIFY</text>
+  <text x="300" y="574" text-anchor="middle" font-size="10.5" fill="#94a3b8">elite re-score · MMR λ=0.7</text>
+
+  <!-- D : output -->
+  <rect x="190" y="586" width="220" height="84" rx="14" fill="#10b981" opacity="0.16"/>
+  <rect x="190" y="586" width="220" height="84" rx="14" fill="none" stroke="#10b981" stroke-width="1.5"/>
+  <text x="300" y="624" text-anchor="middle" font-size="24" font-weight="800" fill="#10b981">TOP 100</text>
+  <text x="300" y="648" text-anchor="middle" font-size="12.5" fill="#94a3b8">submission.csv</text>
+
+  <!-- footer evidence strip -->
+  <line x1="70" y1="710" x2="530" y2="710" stroke="#94a3b8" stroke-width="1" opacity="0.3"/>
+  <text x="300" y="738" text-anchor="middle" font-size="12.5" fill="#94a3b8"><tspan fill="#10b981" font-weight="700">0</tspan> honeypots in top-100   ·   <tspan fill="#10b981" font-weight="700">8/8</tspan> eval checks pass</text>
+  <text x="300" y="762" text-anchor="middle" font-size="12.5" fill="#94a3b8"><tspan fill="#10b981" font-weight="700">34s</tspan> on CPU · no LLM calls   ·   reasoning cites <tspan fill="#6366f1" font-weight="700">Role#N</tspan></text>
+</svg>

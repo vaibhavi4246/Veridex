@@ -1,0 +1,65 @@
+team_name: "sanyam-redrob-ranker"
+
+primary_contact:
+  name: "Sanyam Wadhwa"
+  email: "sanyamwadhwa.in@gmail.com"
+  phone: "+91-XXXXXXXXXX"
+
+team_members:
+  - name: "Sanyam Wadhwa"
+    email: "sanyamwadhwa.in@gmail.com"
+    role: "Team Lead / ML Engineer"
+
+github_repo: "https://github.com/sanyam-wadhwa/redrob-ranker"
+
+sandbox_link: "https://huggingface.co/spaces/sanyam-wadhwa/redrob-ranker"
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "Windows 11 / NVIDIA GPU (precompute only)"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.13.5"
+  os: "Windows 11 Home"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: true
+  pre_computation_time_minutes: 3
+
+ai_tools_used:
+  - "Claude"
+
+ai_usage_summary: |
+  Used Claude Code for architecture discussion, code review, and implementation
+  assistance. The JD rubric (config/rubric.yaml) was produced by offline
+  LLM-assisted decomposition of the job_description.docx, then hand-reviewed
+  and committed to the repo. No candidate data was ever fed to any LLM.
+  All candidate scoring is fully deterministic — no LLM calls at rank time.
+
+methodology_summary: |
+  Two-layer evidence-grounded ranker: final_fit = 0.6 * universal_score +
+  0.4 * jd_score. Universal layer scores JD-agnostic candidate quality
+  (production experience, skill depth, career progression, consistency,
+  ownership, external validation). JD layer scores alignment to this specific
+  role via a 3-cluster JD intent graph (production_ai 0.45, founding_engineer
+  0.30, product_mindset 0.25), deterministic archetype modeling over 7
+  archetypes, trust-weighted must-have skill coverage, and location/logistics.
+
+  Anti-stuffing: each skill is weighted by corroboration across endorsements,
+  duration, assessment scores, and description mentions — zero-duration expert
+  skills contribute near-zero. Behavioral twins (off-title candidates mimicking
+  AI language) are caught by title-domain gating: no tech/ML role title in
+  career history triggers a 0.50x penalty and collapses archetype affinity.
+  Honeypot auditor uses graded severity L0-L3; only physically-impossible
+  profiles (L3) hard-zero; 3,492 caught in the 100K pool, 0 in top-100.
+  Negative-evidence scoring penalizes CV/speech/robotics-dominated careers.
+  Bounded availability modifier [0.80, 1.05] breaks ties without burying
+  strong-but-unresponsive candidates. Runtime: 34s CPU on 100K candidates (with precomputed feature matrix).
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true

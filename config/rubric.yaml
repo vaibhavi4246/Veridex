@@ -1,0 +1,185 @@
+# JD Decomposition: Senior AI Engineer — Founding Team @ Redrob AI
+# Produced by offline LLM-assisted analysis of job_description.docx, hand-reviewed.
+# This is the single source of truth for all scoring logic. One JD -> one rubric.
+# Generalizes to any JD: swap this file, re-run precompute.
+
+role:
+  title: "Senior AI Engineer"
+  company_stage: "Series A"
+  yoe_band: [5, 9]
+  ideal_yoe: [6, 8]
+  target_archetypes: ["founding_ai_builder", "product_ml_engineer"]
+  location_tier1:
+    - "pune"
+    - "noida"
+    - "delhi"
+    - "gurgaon"
+    - "gurugram"
+    - "hyderabad"
+    - "mumbai"
+    - "bangalore"
+    - "bengaluru"
+    - "ncr"
+  location_country: "india"
+  notice_period_ideal_days: 30
+  notice_period_max_days: 90
+
+# ===========================================================================
+# JD-INTENT STATEMENTS, grouped into 3 clusters (R1 JD Intent Graph).
+# Semantic match target text for embedding against candidate career evidence.
+# ===========================================================================
+intent_clusters:
+  production_ai:
+    weight: 0.45
+    statements:
+      - "Built and deployed retrieval or ranking or search or recommendation systems to real users in production"
+      - "Used sentence embeddings or vector search or dense retrieval in a production system handling real user queries"
+      - "Operated a vector database like Pinecone Weaviate Qdrant Milvus FAISS Elasticsearch with index refresh and drift concerns"
+      - "Designed evaluation frameworks for ranking using NDCG MRR MAP or A/B testing or offline-to-online correlation"
+      - "Integrated large language models into product features deciding when to fine-tune versus prompt versus retrieve"
+      - "Built learning-to-rank models XGBoost or neural for search or recommendation"
+  founding_engineer:
+    weight: 0.30
+    statements:
+      - "Owned an entire system end to end at an early stage startup shipping fast under ambiguity"
+      - "Comfortable being scrappy shipping a working version in a week then iterating from real user feedback"
+      - "Took ownership of a product area and drove it without a defined scope or ladder"
+      - "Worked at a seed or Series A startup wearing multiple hats across ML product and infrastructure"
+  product_mindset:
+    weight: 0.25
+    statements:
+      - "Shipped machine learning to real users at a product company measured by engagement or business metrics"
+      - "Built ML infrastructure feature pipelines or model serving at a product company not a services firm"
+      - "Ran experiments and iterated on metrics to improve a user-facing product"
+      - "Has strong opinions about retrieval evaluation and LLM integration backed by systems actually built"
+
+# ===========================================================================
+# UNIVERSAL QUALITY SIGNALS (R10) — JD-agnostic, generalize to any role.
+# These feed the 0.6 universal layer. Scored from features, not embeddings.
+# ===========================================================================
+universal_signals:
+  - "production_experience"     # shipped real systems to real users
+  - "career_progression"        # seniority growth over time
+  - "ownership"                 # end-to-end ownership, lead/founder signals
+  - "consistency"               # tenure stability, no erratic gaps
+  - "skill_depth"               # corroborated deep skills (not breadth-stuffing)
+  - "external_validation"       # github, open-source, certs, assessments
+
+# ===========================================================================
+# CANDIDATE ARCHETYPES (R13). Deterministic affinity from evidence.
+# target_alignment: how well each archetype fits THIS JD (0..1).
+# ===========================================================================
+archetypes:
+  founding_ai_builder:
+    target_alignment: 1.00
+    title_keywords: ["founding", "founder", "ai engineer", "ml engineer", "applied scientist", "applied ml", "staff engineer", "principal engineer"]
+    evidence_keywords: ["built", "shipped", "from scratch", "owned", "end to end", "production", "deployed", "led"]
+    company_size_pref: ["1-10", "11-50", "51-200"]
+  product_ml_engineer:
+    target_alignment: 0.92
+    title_keywords: ["machine learning engineer", "ml engineer", "ai engineer", "software engineer ml", "applied ml", "search engineer", "ranking engineer", "recommendation"]
+    evidence_keywords: ["recommendation", "ranking", "search", "retrieval", "embedding", "personalization", "model serving", "feature pipeline"]
+    company_size_pref: ["51-200", "201-500", "501-1000"]
+  data_scientist:
+    target_alignment: 0.62
+    title_keywords: ["data scientist", "data science", "analytics", "ai specialist"]
+    evidence_keywords: ["analysis", "model", "experiment", "statistics", "dashboard", "insight"]
+    company_size_pref: []
+  research_scientist:
+    target_alignment: 0.40           # JD: pure research without production = disqualifier
+    title_keywords: ["research scientist", "research engineer", "ai research", "phd", "researcher"]
+    evidence_keywords: ["published", "paper", "novel", "state of the art", "benchmark", "thesis", "arxiv"]
+    company_size_pref: []
+  academic_researcher:
+    target_alignment: 0.20
+    title_keywords: ["professor", "lecturer", "postdoc", "research associate", "phd candidate"]
+    evidence_keywords: ["university", "academic", "publication", "teaching", "grant"]
+    company_size_pref: []
+  consulting_ai_engineer:
+    target_alignment: 0.30           # JD: services-only = soft disqualifier
+    title_keywords: ["consultant", "associate", "analyst"]
+    evidence_keywords: ["client", "deliverable", "engagement", "stakeholder", "requirement gathering"]
+    company_size_pref: ["10001+", "5001-10000"]
+  platform_backend_engineer:
+    target_alignment: 0.50           # adjacent; can be rescued by retrieval evidence
+    title_keywords: ["backend engineer", "platform engineer", "software engineer", "data engineer", "devops", "full stack"]
+    evidence_keywords: ["api", "microservice", "infrastructure", "pipeline", "database", "kafka", "spark"]
+    company_size_pref: []
+
+# ===========================================================================
+# SKILLS
+# ===========================================================================
+must_have_skills:
+  embeddings: ["embedding", "embeddings", "sentence embeddings", "sentence-transformers", "openai embeddings", "bge", "e5", "dense retrieval", "semantic search", "bi-encoder", "word2vec"]
+  vector_search: ["vector database", "vector search", "pinecone", "weaviate", "qdrant", "milvus", "faiss", "elasticsearch", "opensearch", "ann", "approximate nearest neighbor", "knn"]
+  python: ["python", "python3", "pyspark"]
+  ranking_evaluation: ["ndcg", "mrr", "map", "ranking evaluation", "a/b testing", "ab testing", "offline evaluation", "retrieval evaluation"]
+  retrieval: ["retrieval", "bm25", "hybrid search", "sparse retrieval", "information retrieval", "ranking", "search", "learning to rank", "recommendation", "recommender"]
+
+nice_to_have_skills:
+  llm_finetuning: ["lora", "qlora", "peft", "fine-tuning", "fine tuning", "finetuning", "instruction tuning", "rlhf"]
+  ltr: ["learning to rank", "ltr", "lambdamart", "xgboost", "ranknet", "listwise", "pairwise ranking"]
+  distributed_systems: ["distributed systems", "kafka", "spark", "flink", "kubernetes", "ray"]
+  open_source: ["open source", "open-source", "huggingface", "contributed"]
+  hr_tech: ["hr tech", "recruiting", "talent", "ats", "applicant tracking", "marketplace", "hiring"]
+  nlp: ["nlp", "natural language processing", "transformers", "bert", "language model", "text classification", "named entity"]
+
+# ===========================================================================
+# ANTI-SIGNALS (R5 negative-evidence). Career dominated by these WITHOUT
+# retrieval/ranking evidence is evidence AGAINST fit (subtractive, soft).
+# ===========================================================================
+anti_signals:
+  computer_vision: ["computer vision", "image classification", "object detection", "yolo", "image segmentation", "convolutional", "opencv", "face recognition"]
+  speech: ["speech recognition", "asr", "text to speech", "tts", "speech synthesis", "audio processing", "voice"]
+  robotics: ["robotics", "ros", "slam", "motion planning", "embedded systems", "control systems", "autonomous vehicle"]
+  pure_academia: ["thesis", "dissertation", "teaching assistant", "research assistant", "coursework", "academic publication"]
+
+# ===========================================================================
+# DISQUALIFIERS — soft caps (R2). Only honeypot-L3 hard-zeroes.
+# ===========================================================================
+hard_disqualifiers:
+  - id: "honeypot_L3"
+    description: "Physically impossible profile (detected by auditor.py, severity level 3)"
+    tier_cap: 0
+
+soft_disqualifiers:
+  - id: "services_consulting_only"
+    description: "EVERY role is at a pure services/outsourcing firm (not just one)"
+    penalty: 0.65
+    companies: ["tcs", "tata consultancy", "infosys", "wipro", "accenture", "cognizant", "capgemini", "hcl", "mphasis", "tech mahindra", "ltimindtree", "l&t infotech", "hexaware", "mindtree", "igate", "patni", "syntel"]
+
+  - id: "pure_research_no_production"
+    description: "All roles research/academic, no product company, no shipping verbs"
+    penalty: 0.60
+
+  - id: "cv_speech_robotics_dominant"
+    description: "Career dominated by CV/speech/robotics with no retrieval/NLP/IR evidence"
+    penalty: 0.70
+
+  - id: "title_chaser"
+    description: "3+ short stints (<18mo) with escalating titles"
+    penalty: 0.80
+    max_short_stints: 3
+    short_stint_months: 18
+
+  - id: "outside_india_no_relocate"
+    description: "Outside India and not willing to relocate — SOFT cap only (R2 review v3), never zero"
+    cap: 0.60
+
+  - id: "too_junior"
+    description: "Under 3 years total experience"
+    penalty: 0.70
+    min_yoe: 3
+
+  - id: "off_domain_no_tech_title"
+    description: "No tech/ML/engineering role title anywhere in career history (behavioral twin guard)"
+    penalty: 0.50
+
+# ===========================================================================
+# COMPANY / INDUSTRY CLASSIFICATION
+# ===========================================================================
+product_company_industries:
+  ["software", "internet", "saas", "fintech", "edtech", "healthtech", "ai/ml", "ai", "e-commerce", "ecommerce", "food delivery", "adtech", "insurance tech", "gaming", "transportation", "consumer technology"]
+
+services_company_industries:
+  ["it services", "consulting", "outsourcing", "professional services", "bpo", "it consulting"]

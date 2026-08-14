@@ -1,0 +1,161 @@
+# Scoring weights — all component contributions are config-driven (R4).
+# Tune via eval/ablations.py + eval/weight_sensitivity.py, never hard-code in source.
+
+# ---------------------------------------------------------------------------
+# TOP-LEVEL TWO-LAYER BLEND (R10): final_fit = w_universal*U + w_jd*JD
+# ---------------------------------------------------------------------------
+layers:
+  universal: 0.60          # JD-agnostic candidate quality (generalizes)
+  jd: 0.40                 # this-JD alignment (intent graph + archetype)
+
+# ---------------------------------------------------------------------------
+# UNIVERSAL LAYER components (sum to 1.0). JD-agnostic quality.
+# ---------------------------------------------------------------------------
+universal:
+  production_experience: 0.28   # shipped real systems (product co + shipping verbs)
+  skill_depth: 0.22             # corroborated deep skills (trust-weighted)
+  career_progression: 0.12      # seniority growth (R14: kept low)
+  consistency: 0.13             # tenure stability, not erratic
+  ownership: 0.13               # lead/own/founder/end-to-end signals
+  external_validation: 0.12     # github, certs, assessments, open-source
+
+# ---------------------------------------------------------------------------
+# JD LAYER components (sum to 1.0). This-JD alignment.
+# ---------------------------------------------------------------------------
+jd:
+  intent_graph: 0.45            # semantic match to 3 intent clusters + breadth
+  archetype_fit: 0.30           # P(archetype)·target_alignment (R13)
+  must_have_skills: 0.15        # trust-weighted must-have skill coverage
+  location_logistics: 0.10      # India tier-1, notice period, relocate
+
+intent_graph:
+  breadth_bonus: 0.15           # bonus for being strong across all 3 clusters
+  # cluster weights come from rubric.yaml intent_clusters[].weight
+
+# ---------------------------------------------------------------------------
+# SKILL TRUST corroboration (anti keyword-stuffing). Per-skill weight.
+# ---------------------------------------------------------------------------
+skill_trust:
+  endorsement_percentile_weight: 0.25
+  duration_months_weight: 0.30      # strongest anti-stuffing signal
+  assessment_score_weight: 0.25
+  in_career_description_weight: 0.20
+  duration_saturation_months: 36    # duration credit saturates at 3 years
+  proficiency_multiplier:
+    beginner: 0.40
+    intermediate: 0.70
+    advanced: 0.90
+    expert: 1.00
+
+# ---------------------------------------------------------------------------
+# NEGATIVE EVIDENCE (R5). Subtracted from final_fit, bounded.
+# ---------------------------------------------------------------------------
+negative_fit:
+  max_penalty: 0.25                 # cap so it never dominates
+  anti_signal_dominance_threshold: 0.5  # frac of career evidence that is anti-signal
+  rescued_if_retrieval_evidence: true   # retrieval/IR evidence cancels the penalty
+
+# ---------------------------------------------------------------------------
+# CONFIDENCE / UNCERTAINTY (R6 + R11). Multiplier + tie-break.
+# ---------------------------------------------------------------------------
+confidence:
+  coverage_weight: 0.45             # # independent corroborating sources
+  consistency_weight: 0.30          # auditor severity (inverse)
+  completeness_weight: 0.25         # profile_completeness_score
+  # confidence adjusts final score mildly: final *= (min_adj + range*confidence)
+  min_adjustment: 0.90
+  adjustment_range: 0.10            # so adjustment in [0.90, 1.00]
+
+# ---------------------------------------------------------------------------
+# AVAILABILITY modifier (R2) — BOUNDED, gentle. Multiplicative.
+# ---------------------------------------------------------------------------
+availability:
+  floor: 0.80
+  ceiling: 1.05
+  open_to_work_bonus: 0.04
+  recency_halflife_days: 120
+  recruiter_response_rate_weight: 0.35
+  interview_completion_rate_weight: 0.20
+  saved_by_recruiters_weight: 0.15
+  recency_weight: 0.30
+  # Hard "dead account" gate: applies steeper cap only to the genuinely unreachable
+  dead_account:
+    last_active_days_gt: 270
+    response_rate_lt: 0.05
+    not_open_to_work: true
+    cap: 0.55
+
+# ---------------------------------------------------------------------------
+# TRAJECTORY (R1 + R14): small positive bonus only, never a penalty.
+# ---------------------------------------------------------------------------
+trajectory:
+  max_bonus: 0.05                   # added to career_progression, capped small
+
+# ---------------------------------------------------------------------------
+# LOCATION scoring
+# ---------------------------------------------------------------------------
+location:
+  tier1_india: 1.00
+  other_india: 0.85
+  outside_willing_relocate: 0.70
+  outside_no_relocate: 0.45         # soft, never zero (R2 v3)
+
+notice_period:
+  d0_30: 1.00
+  d31_60: 0.85
+  d61_90: 0.65
+  d91_plus: 0.40
+
+# ---------------------------------------------------------------------------
+# YOE soft band
+# ---------------------------------------------------------------------------
+yoe:
+  ideal_min: 6
+  ideal_max: 8
+  acceptable_min: 4
+  acceptable_max: 12
+  ideal_score: 1.00
+  acceptable_score: 0.75
+  decay_per_year: 0.10              # outside acceptable band
+
+# ---------------------------------------------------------------------------
+# ELITE POOL (R7) — head re-scoring tuned for NDCG@10.
+# ---------------------------------------------------------------------------
+elite:
+  pool_size: 50
+  weights:                          # precision-tuned blend for the head
+    career_evidence: 0.40
+    intent_graph: 0.25
+    archetype_fit: 0.20
+    skill_trust: 0.15
+
+# ---------------------------------------------------------------------------
+# TIER CALIBRATION for graded NDCG (0..5)
+# ---------------------------------------------------------------------------
+tier_thresholds:
+  tier_5: 0.78
+  tier_4: 0.60
+  tier_3: 0.42
+  tier_2: 0.25
+  tier_1: 0.10
+
+# ---------------------------------------------------------------------------
+# RETRIEVAL (shortlist)
+# ---------------------------------------------------------------------------
+retrieval:
+  bm25_weight: 0.35
+  dense_weight: 0.65
+  shortlist_k: 3000
+
+embedding:
+  model: "BAAI/bge-base-en-v1.5"
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  batch_size: 256
+  normalize: true
+
+rerank:
+  enabled: false                    # OFF by default (R3); baseline_ladder decides
+  top_k: 300
+  cross_encoder_model: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  cross_encoder_weight: 0.25
+  budget_seconds: 120

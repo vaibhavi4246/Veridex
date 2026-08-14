@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 648" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" role="img" aria-label="Veridex architecture — candidate pool flows through artifact loading, hybrid shortlist, feature extraction, a two-layer scoring engine (honeypot audit, disqualifiers, scoring, elite re-score and MMR), then reasoning and CSV output. Config and artifacts feed the engine; a FastAPI plus React layer serves results.">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7d8590"/>
+    </marker>
+    <marker id="arD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <!-- outer panel (self-contained dark theme: renders the same on GitHub light or dark) -->
+  <rect x="6" y="6" width="888" height="636" rx="16" fill="#0d1117" stroke="#21262d" stroke-width="1.5"/>
+
+  <text x="34" y="44" font-size="20" font-weight="700" fill="#818cf8">Veridex — ranking architecture</text>
+  <text x="34" y="66" font-size="12" fill="#8b949e">100K candidates → top-100 · CPU-only · 34s · trap-aware, evidence-grounded, hallucination-proof</text>
+
+  <!-- ================= MAIN VERTICAL FLOW (left) ================= -->
+  <!-- box1: input -->
+  <rect x="34" y="92" width="252" height="50" rx="10" fill="#161b22" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="48" y="114" font-size="13" font-weight="700" fill="#e6edf3">Candidate Pool</text>
+  <text x="48" y="131" font-size="10.5" fill="#8b949e">100K JSONL(.gz) · streaming parse → evidence text</text>
+  <line x1="160" y1="142" x2="160" y2="160" stroke="#7d8590" stroke-width="1.4" marker-end="url(#ar)"/>
+
+  <!-- box2: artifact loading -->
+  <rect x="34" y="162" width="252" height="50" rx="10" fill="#161b22" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="48" y="184" font-size="13" font-weight="700" fill="#e6edf3">Artifact Loading</text>
+  <text x="48" y="201" font-size="10.5" fill="#8b949e">BM25 index · feature matrix · FAISS (optional)</text>
+  <line x1="160" y1="212" x2="160" y2="230" stroke="#7d8590" stroke-width="1.4" marker-end="url(#ar)"/>
+
+  <!-- box3: shortlist -->
+  <rect x="34" y="232" width="252" height="50" rx="10" fill="#161b22" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="48" y="254" font-size="13" font-weight="700" fill="#e6edf3">Hybrid Shortlist — k=3000</text>
+  <text x="48" y="271" font-size="10.5" fill="#8b949e">BM25 0.35 + FAISS dense 0.65 · full-scan fallback</text>
+  <line x1="160" y1="282" x2="160" y2="300" stroke="#7d8590" stroke-width="1.4" marker-end="url(#ar)"/>
+
+  <!-- box4: features -->
+  <rect x="34" y="302" width="252" height="50" rx="10" fill="#161b22" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="48" y="324" font-size="13" font-weight="700" fill="#e6edf3">Feature Extraction</text>
+  <text x="48" y="341" font-size="10.5" fill="#8b949e">56 deterministic features per candidate</text>
+  <line x1="160" y1="352" x2="160" y2="372" stroke="#7d8590" stroke-width="1.4" marker-end="url(#ar)"/>
+
+  <!-- ================= SCORING ENGINE (nested container) ================= -->
+  <rect x="34" y="374" width="560" height="158" rx="12" fill="#0b1f2a" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="50" y="400" font-size="14" font-weight="700" fill="#60a5fa">Two-Layer Scoring Engine</text>
+  <text x="50" y="417" font-size="10.5" fill="#8b949e">final_fit = 0.6 · Universal + 0.4 · JD  × modifiers</text>
+
+  <!-- engine sub-nodes -->
+  <rect x="50" y="432" width="118" height="82" rx="9" fill="#161b22" stroke="#ef4444" stroke-width="1.3"/>
+  <text x="59" y="456" font-size="11.5" font-weight="700" fill="#e6edf3">Honeypot audit</text>
+  <text x="59" y="473" font-size="9.5" fill="#8b949e">graded L0–L3</text>
+  <text x="59" y="487" font-size="9.5" fill="#8b949e">L3 → score 0.0</text>
+  <text x="59" y="504" font-size="9.5" fill="#8b949e">3,492 caught</text>
+
+  <rect x="188" y="432" width="118" height="82" rx="9" fill="#161b22" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="197" y="456" font-size="11.5" font-weight="700" fill="#e6edf3">Disqualifiers</text>
+  <text x="197" y="473" font-size="9.5" fill="#8b949e">soft caps</text>
+  <text x="197" y="487" font-size="9.5" fill="#8b949e">×[0.50–1.00]</text>
+  <text x="197" y="504" font-size="9.5" fill="#8b949e">never hard-delete</text>
+
+  <rect x="326" y="432" width="118" height="82" rx="9" fill="#161b22" stroke="#6366f1" stroke-width="1.3"/>
+  <text x="335" y="456" font-size="11.5" font-weight="700" fill="#e6edf3">Two-layer score</text>
+  <text x="335" y="473" font-size="9.5" fill="#8b949e">Universal 0.60</text>
+  <text x="335" y="487" font-size="9.5" fill="#8b949e">JD 0.40</text>
+  <text x="335" y="504" font-size="9.5" fill="#8b949e">conf · avail mods</text>
+
+  <rect x="464" y="432" width="118" height="82" rx="9" fill="#161b22" stroke="#10b981" stroke-width="1.3"/>
+  <text x="473" y="456" font-size="11.5" font-weight="700" fill="#e6edf3">Elite + MMR</text>
+  <text x="473" y="473" font-size="9.5" fill="#8b949e">top-50 re-score</text>
+  <text x="473" y="487" font-size="9.5" fill="#8b949e">NDCG@10 head</text>
+  <text x="473" y="504" font-size="9.5" fill="#8b949e">diversity λ=0.7</text>
+
+  <line x1="168" y1="473" x2="186" y2="473" stroke="#7d8590" stroke-width="1.4" marker-end="url(#ar)"/>
+  <line x1="306" y1="473" x2="324" y2="473" stroke="#7d8590" stroke-width="1.4" marker-end="url(#ar)"/>
+  <line x1="444" y1="473" x2="462" y2="473" stroke="#7d8590" stroke-width="1.4" marker-end="url(#ar)"/>
+
+  <!-- engine -> output -->
+  <line x1="314" y1="532" x2="314" y2="556" stroke="#7d8590" stroke-width="1.4" marker-end="url(#ar)"/>
+
+  <!-- ================= OUTPUT ================= -->
+  <rect x="34" y="558" width="560" height="56" rx="10" fill="#161b22" stroke="#10b981" stroke-width="1.5"/>
+  <text x="50" y="582" font-size="13" font-weight="700" fill="#e6edf3">Reasoning  →  submission.csv  +  score_breakdown.parquet</text>
+  <text x="50" y="600" font-size="10.5" fill="#8b949e">citation-style NLG · cites Role#N (no hallucination) · top-100 ranked + top-500 breakdown</text>
+
+  <!-- ================= RIGHT SIDE PANELS ================= -->
+  <!-- Config -->
+  <rect x="624" y="92" width="244" height="88" rx="10" fill="#161b22" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="640" y="114" font-size="13" font-weight="700" fill="#fbbf24">Config (YAML)</text>
+  <text x="640" y="133" font-size="10.5" fill="#8b949e">rubric.yaml — JD intents · archetypes</text>
+  <text x="640" y="149" font-size="10.5" fill="#8b949e">weights.yaml — every scoring weight</text>
+  <text x="640" y="167" font-size="10" fill="#6e7681">swap one file to retarget any role</text>
+
+  <!-- Artifacts -->
+  <rect x="624" y="196" width="244" height="100" rx="10" fill="#161b22" stroke="#10b981" stroke-width="1.4"/>
+  <text x="640" y="218" font-size="13" font-weight="700" fill="#34d399">Artifacts (precomputed)</text>
+  <text x="640" y="237" font-size="10.5" fill="#8b949e">bm25.pkl (~207 MB · git LFS)</text>
+  <text x="640" y="253" font-size="10.5" fill="#8b949e">features.parquet · candidate_ids.npy</text>
+  <text x="640" y="269" font-size="10.5" fill="#8b949e">rubric_embeddings.npy</text>
+  <text x="640" y="287" font-size="10" fill="#6e7681">built once by precompute.py</text>
+
+  <!-- Serving -->
+  <rect x="624" y="312" width="244" height="100" rx="10" fill="#161b22" stroke="#2dd4bf" stroke-width="1.4"/>
+  <text x="640" y="334" font-size="13" font-weight="700" fill="#5eead4">Serving</text>
+  <text x="640" y="353" font-size="10.5" fill="#8b949e">FastAPI — /rank · /stats · /rubric</text>
+  <text x="640" y="369" font-size="10.5" fill="#8b949e">React + Vite live demo</text>
+  <text x="640" y="385" font-size="10.5" fill="#8b949e">weight sliders · fairness audit · CSV</text>
+  <text x="640" y="403" font-size="10" fill="#6e7681">stability badges computed client-side</text>
+
+  <!-- Evaluation -->
+  <rect x="624" y="428" width="244" height="104" rx="10" fill="#161b22" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="640" y="450" font-size="13" font-weight="700" fill="#a5b4fc">Evaluation — 8/8 pass</text>
+  <text x="640" y="469" font-size="10.5" fill="#8b949e">honeypot audit · counterfactuals</text>
+  <text x="640" y="485" font-size="10.5" fill="#8b949e">weight sensitivity · baseline ladder</text>
+  <text x="640" y="501" font-size="10.5" fill="#8b949e">trap tests · reasoning QA · timing</text>
+  <text x="640" y="519" font-size="10" fill="#6e7681">0 honeypots in top-100 · D ≥ E</text>
+
+  <!-- dashed feeds -->
+  <!-- Artifacts -> Artifact Loading -->
+  <path d="M624 232 C 430 232, 360 200, 288 190" fill="none" stroke="#57606a" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arD)"/>
+  <!-- Config -> Engine -->
+  <path d="M624 150 C 610 300, 600 360, 596 430" fill="none" stroke="#57606a" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arD)"/>
+  <!-- Output -> Serving -->
+  <path d="M596 580 C 700 560, 740 470, 744 414" fill="none" stroke="#57606a" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arD)"/>
+
+  <line x1="338" y1="627" x2="362" y2="627" stroke="#7d8590" stroke-width="1.4"/>
+  <text x="368" y="630" font-size="10" fill="#6e7681">data flow</text>
+  <line x1="438" y1="627" x2="462" y2="627" stroke="#57606a" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="468" y="630" font-size="10" fill="#6e7681">provides / serves</text>
+</svg>
